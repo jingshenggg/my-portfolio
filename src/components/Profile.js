@@ -23,6 +23,11 @@ const socialLinks = [
   },
 ];
 
+const credentials = [
+  "Databricks Certified Data Engineer Professional",
+  "Neo4j Certified Professional",
+];
+
 function Profile() {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -31,36 +36,36 @@ function Profile() {
   }, []);
   return (
     <section id="profile" className={`fade-in ${isVisible ? 'visible' : ''}`}>
-      <div className="section__pic-container" aria-hidden="true">
+      <div className="section__pic-container">
         <img 
           src={ProfilePic} 
           alt="Jing Sheng profile" 
           className="profile-image"
+          width="1024"
+          height="1536"
           loading="eager"
         />
       </div>
       <div className="section__text">
         <p className="section__text__p1">Hello, I am</p>
-        <h1 className="title">Jing Sheng</h1>
+        <h1 className="profile-name">Jing Sheng</h1>
         <p className="section__text__p2">Data Engineer & Content Creator</p>
-        <div className="btn-container" role="group" aria-label="Navigation buttons">
-          <a 
-            href="#experience"
-            className="btn btn-color-1"
-          >
-            Work Experience
+        <p className="profile-tagline">
+          I build Databricks lakehouse platforms and Neo4j knowledge graphs.
+        </p>
+        <ul className="profile-badges" aria-label="Certifications">
+          {credentials.map((credential) => (
+            <li key={credential} className="profile-badge">
+              <span aria-hidden="true">✓</span> {credential}
+            </li>
+          ))}
+        </ul>
+        <div className="btn-container">
+          <a href="#projects" className="btn btn-color-2">
+            View Projects
           </a>
-          <a 
-            href="#sidehustles"
-            className="btn btn-color-1"
-          >
-            Side Hustles
-          </a>
-          <a 
-            href="#contact"
-            className="btn btn-color-1"
-          >
-            Contact Info
+          <a href="#contact" className="btn btn-color-1">
+            Contact Me
           </a>
         </div>
         <div 

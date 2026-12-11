@@ -8,17 +8,6 @@
   min-height: 60vh;
 }
 
-.section-fade {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.section-fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 #contact .title {
   margin-bottom: 3rem;
   position: relative;
@@ -98,6 +87,8 @@
 .contact-info-container img {
   width: 40px;
   height: 40px;
+  margin: 0; /* About.css's global .icon adds a 1.5rem bottom margin that stretched the circle */
+  display: block;
   transition: transform 0.3s ease;
 }
 

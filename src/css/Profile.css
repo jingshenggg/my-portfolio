@@ -38,15 +38,21 @@
 
 .section__text {
   align-self: center;
-  text-align: center;
+  text-align: left;
 }
 
 .section__text p {
   font-weight: 600;
 }
 
+/* shared by every section's small label ("Get To Know More" etc.) -> keep centred */
 .section__text__p1 {
   text-align: center;
+}
+
+/* ...except in the Profile block, where the text is left-aligned beside the photo */
+.section__text .section__text__p1 {
+  text-align: left;
 }
 
 .section__text__p2 {
@@ -59,9 +65,47 @@
   text-align: center;
 }
 
+.profile-name {
+  font-size: 3rem;
+  margin: 0.25rem 0 0.5rem;
+  color: #333;
+}
+
+.profile-tagline {
+  font-weight: 400 !important; /* .section__text p forces 600 */
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 28rem;
+  margin: 0 0 1.25rem;
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+.profile-badge {
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  border-radius: 2rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.profile-badge span {
+  color: #2e7d32;
+  margin-right: 0.15rem;
+}
+
 .socials-container {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 1.5rem;
   gap: 1.5rem;
 }
@@ -101,6 +145,12 @@
   transition: filter 0.3s ease;
 }
 
+.social-link .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+}
+
 .social-link:hover .icon {
   filter: brightness(1.2);
 }
@@ -108,7 +158,7 @@
 /* BUTTONS */
 .btn-container {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;   /* allow wrapping */
   gap: 1rem;
 }
@@ -116,14 +166,29 @@
 .btn {
   font-weight: 600;
   transition: all 0.3s ease;
-  padding: 1rem;
-  width: 8rem;
+  padding: 1rem 1.5rem;
+  min-width: 8rem;
+  text-align: center;
   border-radius: 2rem;
   text-decoration: none;
   color: rgb(53, 53, 53);
   position: relative;
   overflow: hidden;
   z-index: 1;
+}
+
+/* primary: filled */
+.btn-color-2 {
+  background: rgb(53, 53, 53);
+  border: rgb(53, 53, 53) 0.1rem solid;
+  color: white;
+}
+
+.btn-color-2:hover {
+  background: #000;
+  border-color: #000;
+  color: white;
+  cursor: pointer;
 }
 
 .btn-color-1 {
@@ -181,6 +246,27 @@
   .section__pic-container {
     height: 250px;
     width: 250px;
+  }
+
+  .section__text,
+  .section__text .section__text__p1 {
+    text-align: center;
+  }
+
+  .profile-name {
+    font-size: 2.25rem;
+  }
+
+  .profile-tagline {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1rem;
+  }
+
+  .profile-badges,
+  .btn-container,
+  .socials-container {
+    justify-content: center;
   }
 
   .title {

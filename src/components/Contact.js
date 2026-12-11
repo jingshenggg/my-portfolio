@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
 import "../css/Contact.css";
+import useReveal from "../hooks/useReveal";
 import EmailIcon from "../assets/email.png";
 import LinkedInIcon from "../assets/linkedin.png";
 import YoutubeIcon from "../assets/youtube.png";
@@ -10,7 +10,7 @@ const contactMethods = [
     alt: "Email",
     text: "teyjingsheng@gmail.com",
     link: "mailto:teyjingsheng@gmail.com",
-    label: "Send me an email",
+    label: "Send me an email at teyjingsheng@gmail.com",
   },
   {
     icon: LinkedInIcon,
@@ -29,42 +29,23 @@ const contactMethods = [
 ];
 
 function Contact() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [ref, isVisible] = useReveal();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    const element = document.getElementById('contact');
-    if (element) observer.observe(element);
-
-    return () => {
-      if (element) observer.unobserve(element);
-    };
-  }, []);
 
   return (
-    <section 
-      id="contact" 
+    <section
+      id="contact"
+      ref={ref}
       className={`section-fade ${isVisible ? 'visible' : ''}`}
       aria-labelledby="contact-title"
     >
       <p className="section__text__p1" aria-hidden="true">Get in Touch</p>
-      <h1 id="contact-title" className="title">Contact Me</h1>
+      <h2 id="contact-title" className="title">Contact Me</h2>
       <div className="contact-info-upper-container">
-        {contactMethods.map((method, index) => (
+        {contactMethods.map((method) => (
           <div 
-            key={index} 
+            key={method.alt} 
             className="contact-info-container"
-            data-aos="fade-up"
-            data-aos-delay={index * 100}
           >
             <div className="icon-wrapper">
               <img
@@ -77,8 +58,9 @@ function Contact() {
             <p>
               <a 
                 href={method.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(method.link.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 aria-label={method.label}
               >
                 {method.text}

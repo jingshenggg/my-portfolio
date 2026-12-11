@@ -1,14 +1,15 @@
 /* GENERAL */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+/* (Poppins is loaded from public/index.html) */
 
-* {
-  margin: 100;
-  padding: 100;
+:root {
+  --page-gutter: clamp(1rem, 6vw, 100px);
+  --nav-height: 4.5rem;
 }
 
 body {
   font-family: "Poppins", sans-serif;
-  padding: 0 100px;
+  /* Was a fixed 100px each side, which left ~175px of content on a phone. */
+  padding: 0 var(--page-gutter);
 }
 
 html {
@@ -23,4 +24,37 @@ p {
 a,
 .btn {
   transition: all 300ms ease;
+}
+
+/* SHARED SECTION REVEAL ANIMATION
+   (previously copy-pasted into About / Contact / Experience / Footer css) */
+.section-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Anchor jumps would otherwise land underneath the sticky nav (12vh tall) */
+section[id] {
+  scroll-margin-top: var(--nav-height);
 }

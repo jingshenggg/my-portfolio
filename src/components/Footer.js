@@ -1,16 +1,15 @@
-import { useEffect, useState } from "react";
 import "../css/Footer.css";
 
-function Footer() {
-  const [isVisible, setIsVisible] = useState(false);
-  const currentYear = new Date().getFullYear();
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#sidehustles", label: "Side Hustles" },
+  { href: "#contact", label: "Contact" }
+];
 
-  const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
-    { href: "#sidehustles", label: "Side Hustles" },
-    { href: "#contact", label: "Contact" }
-  ];
+function Footer() {
+  const currentYear = new Date().getFullYear();
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -19,18 +18,14 @@ function Footer() {
     });
   };
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   return (
-    <footer className={`section-fade ${isVisible ? 'visible' : ''}`}>
+    <footer>
       <div className="footer-content">
         <nav aria-label="Footer navigation">
           <div className="nav-links-container">
             <ul className="nav-links">
-              {navLinks.map((link, index) => (
-                <li key={index}>
+              {navLinks.map((link) => (
+                <li key={link.href}>
                   <a href={link.href} className="footer-link">
                     {link.label}
                   </a>

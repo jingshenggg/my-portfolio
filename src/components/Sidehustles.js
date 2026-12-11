@@ -1,35 +1,42 @@
 import "../css/Sidehustles.css";
+import useReveal from "../hooks/useReveal";
+
+const sidehustles = [
+  {
+    role: "YouTube Content Creator",
+    projects: [
+      {
+        title: "Mr. JS",
+        url: "https://www.youtube.com/@hellothisisjs",
+        description: ["Travel vlogs"],
+        videos: ["TZlbHh4KBwQ", "6x44Rg6cOpw"],
+      },
+      {
+        title: "Just Piano Vibes",
+        url: "https://www.youtube.com/@justpianovibes",
+        description: ["Self-learned piano journey"],
+        videos: ["2a9Tj_udZgM", "lyyz1FUgk_c"],
+      },
+    ],
+  },
+];
 
 function Sidehustles() {
-  const sidehustles = [
-    {
-      role: "YouTube Content Creator",
-      projects: [
-        {
-          title: "Mr. JS",
-          url: "https://www.youtube.com/@hellothisisjs", // Replace with your actual channel URL
-          description: ["Travel vlogs"],
-          videos: ["TZlbHh4KBwQ", "6x44Rg6cOpw"],
-        },
-        {
-          title: "Just Piano Vibes",
-          url: "https://www.youtube.com/@justpianovibes", // Replace with your actual channel URL
-          description: ["Self-learned piano journey"],
-          videos: ["2a9Tj_udZgM", "lyyz1FUgk_c"],
-        },
-      ],
-    },
-  ];
+  const [ref, isVisible] = useReveal();
 
   return (
-    <section id="sidehustles">
+    <section
+      id="sidehustles"
+      ref={ref}
+      className={`section-fade ${isVisible ? "visible" : ""}`}
+    >
       <p className="section__text__p1">Sharing My</p>
-      <h1 className="title">Side Hustles</h1>
+      <h2 className="title">Side Hustles</h2>
       <div className="content-container">
         {sidehustles.map(({ role, projects }, index) => (
           <div key={index} className="content-section">
             <div className="intro-section">
-              <h2 className="role-title">{role}</h2>
+              <h3 className="role-title">{role}</h3>
               <p className="description">
                 During my free time, I love creating travel vlogs and piano videos on YouTube. 
                 Traveling allows me to explore new cultures and landscapes, and I enjoy capturing those moments to share stories that inspire others to see the world through my eyes.
@@ -63,7 +70,8 @@ function Sidehustles() {
                       {proj.videos.map((videoId, k) => (
                         <div key={k} className="video-wrapper">
                           <iframe
-                            src={`https://www.youtube.com/embed/${videoId}`}
+                            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                            loading="lazy"
                             title={`${proj.title} video ${k + 1}`}
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
