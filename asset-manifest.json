@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/my-portfolio/static/css/main.512d9730.css",
-    "main.js": "/my-portfolio/static/js/main.dabae4b2.js",
+    "main.js": "/my-portfolio/static/js/main.537fb92d.js",
     "static/js/453.438d9e50.chunk.js": "/my-portfolio/static/js/453.438d9e50.chunk.js",
     "static/media/Databricks Certified Data Engineer Professional.pdf": "/my-portfolio/static/media/Databricks Certified Data Engineer Professional.a72a5669830f7edc8e03.pdf",
     "static/media/Databricks Certified Data Engineer Associate.pdf": "/my-portfolio/static/media/Databricks Certified Data Engineer Associate.94134acb1636bacce690.pdf",
@@ -12,11 +12,11 @@
     "static/media/linkedin.png": "/my-portfolio/static/media/linkedin.032cf8a63be2f0f4d425.png",
     "index.html": "/my-portfolio/index.html",
     "main.512d9730.css.map": "/my-portfolio/static/css/main.512d9730.css.map",
-    "main.dabae4b2.js.map": "/my-portfolio/static/js/main.dabae4b2.js.map",
+    "main.537fb92d.js.map": "/my-portfolio/static/js/main.537fb92d.js.map",
     "453.438d9e50.chunk.js.map": "/my-portfolio/static/js/453.438d9e50.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.512d9730.css",
-    "static/js/main.dabae4b2.js"
+    "static/js/main.537fb92d.js"
   ]
 }
